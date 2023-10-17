@@ -15,11 +15,14 @@
 
 #!/bin/sh
 
+cmd=$1
+parastr=$2
+
 load_qca8k() {
 	local kernel_version=$(uname -r)
 
 	[ -e "/lib/modules/$kernel_version/qca8k.ko" ] && {
-		[ -d /sys/module/qca8k ] || insmod qca8k
+		[ -d /sys/module/qca8k ] || insmod qca8k $parastr
 	}
 
 }
@@ -28,34 +31,12 @@ unload_qca8k() {
 	[ -d /sys/module/qca8k ] && rmmod qca8k
 }
 
-ppe_fdb_learn_disable() {
-	chip_ver=`ssdk_sh debug reg get 0 4 | grep Data | tr -d 'SSDK Init OK![Data]:'`
-	if [ "$chip_ver" = "0x1500" ] || [ "$chip_ver" = "0x1501" ]; then
-		echo 0 >> /sys/ssdk/dev_id
-		ssdk_sh fdb portlearn set 1 disable
-		ssdk_sh fdb entry flush 0
-	fi
-}
-
-ppe_fdb_learn_enable() {
-	chip_ver=`ssdk_sh debug reg get 0 4 | grep Data | tr -d 'SSDK Init OK![Data]:'`
-	if [ "$chip_ver" = "0x1500" ] || [ "$chip_ver" = "0x1501" ]; then
-		echo 0 >> /sys/ssdk/dev_id
-		ssdk_sh fdb portlearn set 1 enable
-		ssdk_sh fdb entry flush 0
-	fi
-}
-
-cmd=$1
-
 if [[ $cmd = "start" ]]
 then
-	ppe_fdb_learn_disable
 	load_qca8k
 fi
 
 if [[ $cmd = "stop" ]]
 then
 	unload_qca8k
-	ppe_fdb_learn_enable
 fi

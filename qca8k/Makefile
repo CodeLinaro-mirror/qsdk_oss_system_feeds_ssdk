@@ -13,12 +13,18 @@ endif
 
 include $(INCLUDE_DIR)/package.mk
 
+ifeq ($(LINUX_VERSION), $(filter 5.4%, $(LINUX_VERSION)))
+	QCA8K_KO_PATH=$(LINUX_DIR)/drivers/net/dsa/qca8k.ko
+else
+	QCA8K_KO_PATH=$(LINUX_DIR)/drivers/net/dsa/qca/qca8k.ko
+endif
+
 define KernelPackage/qca8k
   SUBMENU:=$(NETWORK_DEVICES_MENU)
   TITLE:=Kernel driver for QCA DSA
-  DEPENDS:=@TARGET_ipq_ipq807x||TARGET_ipq_ipq807x_64||TARGET_ipq807x||TARGET_ipq_ipq60xx||TARGET_ipq_ipq60xx_64||TARGET_ipq60xx||TARGET_ipq_ipq50xx_64||TARGET_ipq_ipq50xx||TARGET_ipq50xx
+  DEPENDS:=@TARGET_ipq_ipq807x||TARGET_ipq_ipq807x_64||TARGET_ipq807x||TARGET_ipq_ipq60xx||TARGET_ipq_ipq60xx_64||TARGET_ipq60xx||TARGET_ipq_ipq50xx_64||TARGET_ipq_ipq50xx||TARGET_ipq50xx||TARGET_ipq53xx
   KCONFIG:=CONFIG_NET_DSA_QCA8K
-  FILES:=$(LINUX_DIR)/drivers/net/dsa/qca8k.ko
+  FILES:=$(QCA8K_KO_PATH)
 endef
 
 define KernelPackage/qca8k/description
