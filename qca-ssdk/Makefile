@@ -163,7 +163,7 @@ endef
 
 LNX_CONFIG_OPTS :=
 
-ifneq (, $(findstring $(hal_arch), "ipq53xx"))
+ifneq (, $(findstring $(hal_arch), "ipq807x" "ipq60xx" "ipq95xx" "ipq53xx"))
 LNX_CONFIG_OPTS += LNX_MAKEOPTS='$(KERNEL_MAKEOPTS)' MODULE_TYPE=KSLIB modules
 else ifeq ($(LINUX_VERSION), $(filter 6.1%, $(LINUX_VERSION)))
 LNX_CONFIG_OPTS += LNX_MAKEOPTS='$(KERNEL_MAKEOPTS)' MODULE_TYPE=KSLIB modules
