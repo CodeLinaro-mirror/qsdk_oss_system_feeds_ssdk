@@ -120,21 +120,10 @@ else ifneq (, $(findstring $(hal_arch), "ipq54xx"))
 	QCASSDK_CONFIG_OPTS+= CHIP_TYPE=MRPPE
 endif
 
-ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256 512)$(CONFIG_LOWMEM_FLASH))
+ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256)$(CONFIG_LOWMEM_FLASH))
 	QCASSDK_CONFIG_OPTS+= MINI_SSDK=enable
-	#Disable MINI_SSDK on MP 512 profile
-	ifneq (, $(findstring $(hal_arch), "ipq50xx"))
-		ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 512))
-			QCASSDK_CONFIG_OPTS+= MINI_SSDK=disable
-		endif
-	endif
 	ifeq ($(CONFIG_LOWMEM_FLASH),y)
 		QCASSDK_CONFIG_OPTS+= LOWMEM_FLASH=enable
-	endif
-	ifneq (, $(findstring $(hal_arch), "ipq53xx"))
-		ifneq (, $(findstring $(CONFIG_KERNEL_IPQ_MEM_PROFILE), 256))
-			QCASSDK_CONFIG_OPTS += LOWMEM_256=enable
-		endif
 	endif
 endif
 
