@@ -41,7 +41,8 @@ endef
 
 define KernelPackage/qca-ssdk-nohnat
 $(call KernelPackage/qca-ssdk/default-nohnat)
-  DEPENDS:=@!(TARGET_ipq_ipq40xx||TARGET_ipq40xx)||TARGET_ar71xx
+  DEPENDS:=@!(TARGET_ipq_ipq40xx||TARGET_ipq40xx)||TARGET_ar71xx \
+	+kmod-qca-nss-phy
   VARIANT:=nohnat
 
   ifneq (, $(findstring $(hal_arch), "ipq50xx"))
