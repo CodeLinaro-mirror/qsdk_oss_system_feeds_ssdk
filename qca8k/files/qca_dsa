@@ -41,8 +41,21 @@ turn_on_masterdev_cksm_offloading() {
 	ethtool -K "$mdev" tx on
 }
 
+turn_off_ssdk_polling() {
+	echo 1 >> /sys/ssdk/dev_id
+	echo 0 >> /sys/ssdk/mac_polling
+	echo 0 >> /sys/ssdk/dev_id
+}
+
+turn_on_ssdk_polling() {
+	echo 1 >> /sys/ssdk/dev_id
+	echo 1 >> /sys/ssdk/mac_polling
+	echo 0 >> /sys/ssdk/dev_id
+}
+
 if [[ $cmd = "start" ]]
 then
+	turn_off_ssdk_polling
 	load_qca8k
 	turn_off_masterdev_cksm_offloading
 fi
@@ -51,4 +64,5 @@ if [[ $cmd = "stop" ]]
 then
 	turn_on_masterdev_cksm_offloading
 	unload_qca8k
+	turn_on_ssdk_polling
 fi
