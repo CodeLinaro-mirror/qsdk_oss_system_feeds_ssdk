@@ -22,7 +22,7 @@ endif
 define KernelPackage/qca8k
   SUBMENU:=$(NETWORK_DEVICES_MENU)
   TITLE:=Kernel driver for QCA DSA
-  DEPENDS:=@TARGET_ipq_ipq807x||TARGET_ipq_ipq807x_64||TARGET_ipq807x||TARGET_ipq_ipq60xx||TARGET_ipq_ipq60xx_64||TARGET_ipq60xx||TARGET_ipq_ipq50xx_64||TARGET_ipq_ipq50xx||TARGET_ipq50xx||TARGET_ipq53xx||TARGET_ipq54xx
+  DEPENDS:=@TARGET_ipq_ipq807x||TARGET_ipq_ipq807x_64||TARGET_ipq807x||TARGET_ipq_ipq60xx||TARGET_ipq_ipq60xx_64||TARGET_ipq60xx||TARGET_ipq_ipq50xx_64||TARGET_ipq_ipq50xx||TARGET_ipq50xx||TARGET_ipq95xx||TARGET_ipq53xx||TARGET_ipq54xx
   KCONFIG:=CONFIG_NET_DSA_QCA8K
   FILES:=$(QCA8K_KO_PATH)
 endef
